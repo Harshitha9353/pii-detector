@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PII Detection Tool</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+<div class="container">
+
+    <h1 class="title">PII Detection Tool</h1>
+    <p class="subtitle">Detect, highlight, and protect sensitive personal information instantly</p>
+
+    <!-- INPUT CARD -->
+    <div class="card">
+        <label class="section-label">Enter Text or Upload File</label>
+
+        <textarea id="inputText" placeholder="Paste text containing Aadhaar, PAN, credit card numbers, etc..."></textarea>
+
+    <!--file-->
+    <div class="file-upload">
+        <input type="file" id="fileInput" accept="*/*">
+    </div>
+
+        <div class="buttons">
+            <button onclick="analyzeText()">🔍 Analyze</button>
+            <button onclick="maskSensitive()">🔒 Mask </button>
+            <button onclick="unmaskSensitive()">🔓 Unmask</button>
+            <button onclick="downloadJSON()">⬇ Download JSON</button>
+            <button onclick="resetAll()" class="secondary">Reset</button>
+        </div>
+    </div>
+    <div style="margin: 10px 0;">
+        <label>
+            Detection Confidence:
+            <span id="thresholdValue">0.6</span>
+        </label>
+        <input type="range"
+               id="confidenceThreshold"
+               min="0.1"
+               max="1"
+               step="0.05"
+               value="0.6"
+               oninput="thresholdValue.innerText=this.value">
+    </div>
+
+    <!-- HIGHLIGHTED OUTPUT -->
+    <div class="card">
+        <label class="section-label">Highlighted Text</label>
+        <div id="outputText" class="output-box"></div>
+    </div>
+
+    <!-- RESULTS TABLE -->
+    <div class="card">
+        <label class="section-label">Detection Results</label>
+        <table>
+            <thead>
+                <tr>
+                    <th>Entity</th>
+                    <th>Value</th>
+                    <th>Start</th>
+                    <th>End</th>
+                    <th>Confidence</th>
+                </tr>
+            </thead>
+            <tbody id="resultBody"></tbody>
+        </table>
+    </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+</script>
+
+
+<script src="/static/script.js"></script>
+</body>
+</html>
